@@ -1,0 +1,237 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&display=swap');
+/* MAKE SENSE: cozy-neighborhood pixel RPG skin. Logic and save data remain unchanged. */
+:root{color-scheme:light;--bg:#f5ead1;--bg2:#e7d5b3;--panel:#fff7e6;--panel-soft:#fff3da;--line:#bca78b;--text:#423d3a;--muted:#736a62;--faint:#978b7d;--cream:#fff7e8;--ink:#312c30;--accent:#90a76a;--accent-ink:#233b31;--win:#658c66;--draw:#b98a3b;--lose:#ae6266;--radius:12px;--font:'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic','Meiryo',system-ui,sans-serif}
+body{background:radial-gradient(ellipse at 90% 0,#fff9ed,transparent 35%),#f2e6cd;color:var(--text)}body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.27;background-image:radial-gradient(#9e84632c 0.65px,transparent 0.65px);background-size:6px 6px;z-index:-1} .ambient{display:none!important}
+.site-shell{max-width:1070px}.site-header{min-height:76px;padding:14px 0;border-bottom:3px double #baa488}.brand,.site-footer{color:#50443b}.brand__symbol{background:#8d9b6b!important;border:2px solid #657f64;border-radius:4px;box-shadow:3px 3px 0 #baaa8b}.brand__word{font-family:Georgia,serif;font-weight:900;letter-spacing:.04em}.brand__word>span{color:#9b725c!important}.brand__word small{color:#8b785f!important}.header-button{color:#51453d;border:2px solid #c7b398;border-bottom-width:4px;background:#fff8e8;border-radius:8px;padding:10px 13px}.header-button:hover{background:#e8e8c8;color:#3b5036}.header-button__count{background:#8ca373!important;color:#fff!important}.site-footer{border-top:2px solid #cfbca0;color:#82715e}.site-footer span{color:#82715e}.site-footer button{color:#786e63}.micro-label{letter-spacing:.16em;font:900 10px monospace;color:#9d7250}.breadcrumb{font-weight:900;color:#705e4d}.status-figures{color:#574c43}.status-figures small{color:#85745d}.button{border:2px solid #9d8566;border-bottom-width:5px;color:#4b4039;background:#fff8e9;border-radius:8px;box-shadow:0 3px 0 #b69f8033;min-height:49px}.button:hover:not(:disabled){transform:translateY(-2px);background:#fff3d0;border-color:#6e7957}.button:active:not(:disabled){transform:translateY(2px);border-bottom-width:2px;box-shadow:none}.button--primary{color:#fffbee;background:#778f67;border-color:#566e55}.button--primary:hover:not(:disabled){background:#617c55;color:#fff; border-color:#445c46}.button--subtle{background:#fff9ed;color:#574e43;border-color:#c7b49b}.word-score{color:#487b62}.panel{background:#fff7e9;border:2px solid #c1a988;border-bottom-width:5px;border-radius:10px;box-shadow:0 5px 18px #80684c12}.panel p,.rpg-page>p,.rpg-footnote{color:#786d5f!important}.panel h3,.rpg-page h1{color:#504238}.panel-top span{color:#6f8a61}.rpg-page{padding-top:28px}.rpg-mini-stats{border:2px solid #c3aa85;border-bottom-width:4px;background:#fff9e9;border-radius:8px}.rpg-mini-stats strong{color:#a37649}.rpg-mini-stats span{color:#816d57}.rpg-heading{margin-bottom:17px}.rpg-heading h1{font-size:clamp(28px,5vw,41px);margin:4px 0 5px}.rpg-heading p{color:#8a745f;font-size:12px;line-height:1.6}.rpg-heading h1:after{content:" ✿";font-size:.65em;color:#8fa273}.win-track i{background:#e5d5b8}.win-track .lit{background:#dfa952}.rpg-footnote{line-height:1.7}.quest-success,.star-earned{color:#64845e}.lab-result{background:#e2efd9;border-color:#93a780}.lab-result strong{color:#44673e}.full-select,.word-pair select,.hint-actions select,.search-input{background:#fffaf0;border:2px solid #c4b19a;color:#514438;border-radius:7px}.word-pair span,.select-label{color:#7c6b5a}.overlay-desc,.rules-prose{color:#776a5e}.modal{border:3px solid #b7a181;border-bottom-width:7px;background:#fff8e9;color:#493f36;border-radius:12px}.word-collection>span{background:#fff1d8;border:1px solid #d4b998;color:#5a483a}.hint-actions span{color:#776a5e}.log-list,.log-entry{color:#5b5048}.log-entry{border-color:#d6bea1;background:#fff6e8}.log-entry__words,.log-entry__index{color:#594e45}.log-entry__outcome--win{color:#54805b}.log-entry__outcome--draw{color:#ac833b}.log-entry__outcome--lose{color:#ae6565}.timer-inline{color:#6c5976}.timer-inline strong{color:#986285}
+/* Title / main street */
+.pixel-intro{padding:30px 0 45px}.pixel-intro__scene{position:relative;min-height:485px;overflow:hidden;border:5px solid #9f886c;border-bottom-width:9px;border-radius:12px;background:#bad0a5 url('data:image/png;base64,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') center/cover;box-shadow:0 15px 0 #c4ae8e77,0 24px 55px #77614925;image-rendering:pixelated}.pixel-intro__scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff3d5df,#fdf0d5b5 50%,#e2e5bd40);pointer-events:none}.pixel-intro__sun{position:absolute;right:8%;top:8%;z-index:1;font-size:38px;color:#fff2c1;filter:drop-shadow(0 0 12px #fff)}.pixel-intro__banner{position:absolute;top:23px;left:28px;padding:7px 10px;color:#735641;background:#fff4d9;border:2px solid #b89b77;z-index:2;font-size:12px;font-weight:900}.pixel-intro__center{position:absolute;z-index:2;left:6%;top:28%;max-width:85%;text-align:left}.pixel-intro__tag{font:900 11px monospace;letter-spacing:.13em;color:#856d4d}.pixel-logo{font-size:clamp(46px,8vw,84px);letter-spacing:-.07em;line-height:1.3;color:#4b5f50;margin:5px 0 15px;text-shadow:4px 4px #fff5dc,6px 6px #d3bca0}.pixel-logo span{color:#9a654f}.pixel-logo small{display:block;font:900 clamp(15px,3vw,21px) monospace;letter-spacing:.31em;color:#765f4e;text-shadow:none}.pixel-intro__center>p{display:inline-block;background:#fff8e9e5;border-left:5px solid #9fb181;padding:10px 15px;font-size:15px;font-weight:900}.pixel-intro__foot{padding:27px 8px 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:15px}.pixel-intro__foot>p{font-size:13px;line-height:2;color:#6f604f;margin:0}.pixel-intro__foot>span{font-size:11px;color:#907e69}.pixel-intro__foot>.button{min-width:min(350px,100%)}.story-page{padding:22px 27px;border:3px solid #cab18b;border-bottom-width:7px;border-radius:9px;background:#fff6e5;box-shadow:8px 8px 0 #b5a0882b}.story-page h1{color:#51453c}.story-page p{color:#6e6256}.story-page .story-strong{color:#66835b}
+/* Town is a real, tappable 2D map. Each touch target has a floating sign. */
+.town-map{position:relative;width:100%;aspect-ratio:960 / 664;max-height:670px;border:5px solid #ab9575;border-bottom-width:9px;border-radius:11px;overflow:hidden;background:#a0c195;box-shadow:0 10px 0 #dac7a3,0 24px 42px #6a513f22}.town-map__ground{width:100%;height:100%;display:block;image-rendering:pixelated}.town-spot{position:absolute;transform:translate(-50%,-50%);border:2px solid #816f5a;border-bottom-width:5px;border-radius:7px;background:#fff2d5f2;box-shadow:2px 3px 0 #5d524134;padding:7px 11px;min-width:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#534539;z-index:2;transition:transform .14s,filter .14s}.town-spot:hover{transform:translate(-50%,-57%);filter:brightness(1.06)}.town-spot:focus-visible{outline:4px solid #355946;outline-offset:3px}.town-spot__name{font-size:14px;font-weight:900;white-space:nowrap}.town-spot small{font-size:10px;color:#8e7657;white-space:nowrap}.town-spot--veg{border-color:#7f9c6c}.town-spot--fish{border-color:#6596a8}.town-spot--animal{min-width:86px;background:#ebf3d5e8;border-color:#8ba375}.town-spot--goods{border-color:#bb926f}.town-spot--print{border-color:#92909d}.town-spot--lab{min-width:75px;background:#e9e0edf1;border-color:#b7a0b9}.town-spot--lab.is-locked{background:#c6babeec;color:#5e5456}.town-spot--boss{min-width:127px;background:#554955;color:#fff0dc;border-color:#a58e8c;padding:6px 10px}.town-spot--boss .town-spot__name{font-size:12px}.town-map__park{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);color:#4d6d4e;font-weight:900;font-size:11px;background:#fbf6d2d8;padding:5px 7px;border:1px solid #96b17d;border-radius:4px;pointer-events:none}.town-map__caption{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 8px;color:#82694d;font-size:12px;font-weight:800}.pixel-world .rpg-footnote{text-align:center}
+/* Merchant counter + expressive hand-crafted character sprites */
+.pixel-shop-scene{position:relative;aspect-ratio:800 / 452;width:100%;max-height:450px;border:4px solid #ab8c6f;border-bottom-width:8px;border-radius:10px;background-size:cover;background-position:center;overflow:hidden;image-rendering:pixelated;box-shadow:0 8px 0 #d6c1a0}.pixel-shop-scene__sign{position:absolute;top:4%;left:5%;z-index:2;background:#fff2d7e8;border:3px solid #a48764;border-radius:5px;padding:5px 14px;font-size:16px;font-weight:900;color:#614a36;image-rendering:auto}.pixel-shop-scene__keeper{position:absolute;left:50%;bottom:12%;transform:translateX(-50%);width:clamp(108px,27%,178px);height:auto;filter:drop-shadow(7px 8px #50443344)}.pixel-character{display:block;width:100%;height:auto;image-rendering:pixelated;object-fit:contain}.shop-dialogue{position:relative;margin:-4px 15px 15px;background:#fff8e9;border:3px solid #a8896b;border-bottom-width:6px;border-radius:7px;padding:17px 22px;box-shadow:4px 5px 0 #d1b995}.shop-dialogue__name{position:absolute;left:13px;top:-16px;background:#6e8c67;color:#fff9e9;padding:5px 11px;border:2px solid #536a52;font-size:12px;font-weight:900;border-radius:4px}.shop-dialogue p{margin:7px 0 0;font-size:14px;line-height:1.9;font-weight:700;color:#625346}.shop-actions{display:grid;grid-template-columns:1fr 1fr;gap:15px}.shop-actions>.panel{margin:0}.shop-actions .panel .button{width:100%}.shop-actions .panel>p{min-height:36px}.pixel-lab-scene{position:relative;background-position:center;background-size:cover;border:3px solid #a898b1;border-bottom-width:7px;border-radius:9px;height:250px;image-rendering:pixelated;margin:12px 0 23px}.pixel-lab-scene>.pixel-character{position:absolute;width:115px;bottom:13%;left:calc(50% - 55px)}
+/* Battle scene: character first, quiz second. Randomizer belongs to another visual world. */
+.game-view,.pixel-battle{padding:26px 0 36px}.battle-grid{grid-template-columns:minmax(285px,1fr) minmax(345px,1.08fr);gap:14px;min-height:540px}.pixel-battle .enemy-panel{display:flex;flex-direction:column;align-items:stretch;text-align:left;min-height:540px;padding:0;overflow:hidden;border:3px solid #a38c6b;border-bottom-width:7px;border-radius:9px;background:#e3d5bc;box-shadow:5px 6px 0 #c2b19844}.pixel-battle .enemy-panel:before,.pixel-battle .enemy-panel:after{display:none}.pixel-battle__room{position:relative;aspect-ratio:800 / 452;min-height:265px;background-size:cover;background-position:center;image-rendering:pixelated;overflow:hidden}.pixel-battle__portrait{position:absolute;width:clamp(117px,37%,190px);bottom:9%;left:50%;transform:translateX(-50%);filter:drop-shadow(5px 6px #4a3b3644)}.enemy-panel__identity{padding:12px 20px 19px;background:#fff5e1;flex:1}.pixel-battle .enemy-panel__role{font-size:10px;color:#8f735a;letter-spacing:.18em;font-weight:900}.pixel-battle .enemy-panel h1{font-size:clamp(26px,3.8vw,36px);margin:4px 0 12px;color:#604d3f}.pixel-battle .enemy-panel__line{font-size:13px;line-height:1.9;color:#6a594d;text-align:left}.pixel-battle .enemy-panel__footer{position:static;margin-top:10px;color:#837260;font-size:11px}.pixel-battle .challenge-panel{padding:23px 23px 25px;border:3px solid #a38c6b;border-bottom-width:7px;border-radius:9px;background:#fff9eb;box-shadow:5px 6px 0 #c2b19844}.challenge-panel__seq{color:#a48a6d}.pixel-battle .challenge-panel__prompt{font-size:14px;color:#796858;margin:15px 0 0}.pixel-battle .challenge-panel__prompt span{color:#607c51}.pixel-battle .enemy-word{display:flex;min-height:123px;padding:13px 0 15px;background:#f2e5cc;border:3px double #b9a185;border-radius:6px;margin:14px 0 19px;color:#4a493c;font-size:clamp(32px,5vw,51px);font-weight:900}.enemy-word .word-score{color:#6d8961}.choice-list{gap:10px}.pixel-battle .choice{border:2px solid #b49b7b;border-bottom-width:5px;border-radius:7px;background:#fff4db;color:#514637;min-height:67px;transition:transform .15s,background .15s}.pixel-battle .choice:hover{background:#eaf1db;transform:translateX(3px);border-color:#709269}.pixel-battle .choice__index{background:#e6d2ac;color:#7d6048;border-radius:3px;border:1px solid #c2a87f}.pixel-battle .choice__arrow{color:#708d64}.pixel-battle .challenge-panel__foot{font-size:11px;color:#897561;margin-top:14px}.pixel-battle--randa .enemy-panel{background:#302738;border-color:#86687f;box-shadow:0 0 0 5px #a77a9c33,6px 7px 0 #4d38544f}.pixel-battle--randa .enemy-panel__identity{background:#3a2f45}.pixel-battle--randa .enemy-panel__role{color:#e8adcb}.pixel-battle--randa .enemy-panel h1{color:#ffdcf1;text-shadow:2px 2px #985677}.pixel-battle--randa .enemy-panel__line{color:#f4dfeb}.pixel-battle--randa .enemy-panel__footer{color:#caafc2}.pixel-battle--randa .challenge-panel{background:#fcf0e7;border-color:#b684a4}.pixel-battle--randa .challenge-panel__top .micro-label{color:#9e517c}.pixel-battle--randa .enemy-word{background:#442e4a;color:#ffe6f5;border-color:#c18caa;box-shadow:inset 4px 4px 0 #70415b}.pixel-battle--randa .choice:hover{background:#f3deec;border-color:#a26a9a}.glitch-mark{position:absolute;right:8%;top:9%;color:#f1bdd8;font:900 38px monospace;letter-spacing:.25em;transform:rotate(13deg);animation:glitch 1.6s infinite steps(2)}@keyframes glitch{0%,80%,100%{opacity:.8;transform:translate(0) rotate(13deg)}81%,90%{opacity:.28;transform:translate(5px,-3px) rotate(17deg)}}
+/* Consistent final boss & other states */
+.boss-view{background:linear-gradient(#f9efda,#efe0d0);border:3px solid #85778b;border-bottom-width:7px;border-radius:9px;padding:28px 22px 42px;margin-top:18px}.boss-view__center{color:#544954}.boss-view__center>p{color:#7c6a77}.boss-view h1{color:#514353}.pixel-boss-portrait{width:170px;margin:0 auto -17px;position:relative;filter:drop-shadow(0 13px 10px #5c466b44)}.pixel-boss-portrait img{width:170px}.boss-view__orb{background:radial-gradient(#f3d8c4,#c9b2ba);border-color:#99849b;box-shadow:0 0 0 9px #9785a72d,0 0 45px #805c8f40;color:#654e68}.boss-view__orb span{color:#55435d}.boss-clock{border-color:#c7afb8;background:#f4e9e4}.boss-clock small{color:#857187}.boss-clock strong{color:#75526e}.boss-slot{background:#fff8ec;border:2px solid #b4a1ad;color:#554953}.kana-button{background:#fff5e5;color:#584d45;border:2px solid #bba48a}.kana-reference{background:#fff0d8;color:#594a3b;border-color:#c8ae8f}.kana-lit{background:#9aac78!important;color:#293a27!important;border-color:#6e8c59!important}.boss-submit{background:#67546c;border-color:#514253}.boss-submit:hover:not(:disabled){background:#55405c;border-color:#44324c}.outcome-view,.clear-view{background:#fff6e4;border:3px solid #b49b7b;border-bottom-width:7px;border-radius:9px;padding:29px 22px;margin:20px auto}.outcome-view h1,.clear-view h1{color:#5b4a3c}.outcome-view p,.clear-view p{color:#726454}.outcome-view__seal{color:#789567}.outcome-compare{background:#efe2cb;border-color:#c7b096}.outcome-compare strong{color:#4f493f}.share-preview{background:#f9ead0;border-color:#bca386;color:#5a4838}.clear-view__metrics{color:#57493e}.clear-view__metrics strong{color:#7e965f}.location-grid{display:none}.site-footer{padding-bottom:20px}
+@media(max-width:700px){.site-shell{width:calc(100% - 22px)}.site-header{min-height:66px;padding:10px 0}.brand__word{font-size:16px}.brand__word small{font-size:9px}.header-actions{gap:3px}.header-button{padding:7px 8px;font-size:11px;border-width:1px;border-bottom-width:3px}.header-button__count{font-size:9px}.pixel-intro{padding-top:15px}.pixel-intro__scene{min-height:420px;background-position:center;border-width:3px;border-bottom-width:7px}.pixel-intro__banner{left:10px;top:12px;font-size:9px}.pixel-intro__center{left:5%;top:32%;max-width:91%}.pixel-logo{font-size:clamp(38px,10vw,65px)}.pixel-intro__center>p{font-size:12px}.pixel-intro__foot>p{font-size:12px}.rpg-page{padding:18px 0 30px}.rpg-heading{align-items:center;gap:10px}.rpg-heading h1{font-size:27px}.rpg-heading p{font-size:10px;line-height:1.5}.rpg-mini-stats{min-width:76px;padding:9px 5px}.rpg-mini-stats strong{font-size:18px}.rpg-mini-stats span{font-size:9px}.town-map{border-width:3px;border-bottom-width:6px;min-height:390px;aspect-ratio:0.87}.town-map__ground{object-fit:cover;object-position:center}.town-spot{min-width:74px;max-width:104px;padding:6px 6px;border-width:1px;border-bottom-width:4px;border-radius:5px}.town-spot__name{font-size:12px}.town-spot small{font-size:9px}.town-spot--animal{min-width:69px;top:47%!important;left:75%!important}.town-spot--lab{min-width:65px;top:47%!important;left:25%!important}.town-spot--boss{min-width:107px}.town-spot--boss .town-spot__name{font-size:11px}.town-map__park{font-size:9px;top:54%}.town-map__caption{font-size:10px;flex-wrap:wrap;gap:3px}.pixel-shop-scene{aspect-ratio:1.36;border-width:3px}.pixel-shop-scene__sign{font-size:12px;padding:4px 8px}.pixel-shop-scene__keeper{width:clamp(104px,34%,150px)}.shop-dialogue{margin-left:5px;margin-right:5px;padding:15px 13px}.shop-dialogue p{font-size:12px}.shop-actions{grid-template-columns:1fr;gap:11px}.shop-actions .panel>p{min-height:0}.battle-grid{grid-template-columns:minmax(0,1fr);gap:10px;min-height:0}.pixel-battle .enemy-panel{min-height:0;display:grid;grid-template-columns:43% 1fr;grid-template-rows:minmax(175px,auto)}.pixel-battle__room{aspect-ratio:auto;min-height:175px;grid-column:1}.pixel-battle__portrait{width:80%;bottom:3%}.pixel-battle .enemy-panel__identity{padding:13px 10px;grid-column:2}.pixel-battle .enemy-panel__role{font-size:9px}.pixel-battle .enemy-panel h1{font-size:21px;margin:4px 0 8px}.pixel-battle .enemy-panel__line{font-size:11px;line-height:1.65}.pixel-battle .enemy-panel__footer{font-size:9px;line-height:1.5}.pixel-battle .challenge-panel{padding:16px 15px 20px}.pixel-battle .challenge-panel__prompt{margin:6px 0}.pixel-battle .enemy-word{min-height:76px;margin:8px 0 12px;font-size:33px}.pixel-battle .choice{min-height:57px}.pixel-battle .challenge-panel__foot{margin:8px 0 0}.game-view{padding:15px 0 25px}.game-topline{margin:0 0 8px}.glitch-mark{font-size:20px}.boss-view{padding:15px 10px 30px}.pixel-boss-portrait,.pixel-boss-portrait img{width:126px}.boss-view__orb{width:100px;height:100px}.modal{padding:15px}.word-collection{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+/* Dramatic interruption: the warm town palette is intentionally absent. */
+.randa-encounter{position:relative;max-width:730px;margin:28px auto 44px;padding:24px;background:#30283c;color:#fce9eb;border:5px solid #9b6d94;border-bottom-width:10px;border-radius:10px;box-shadow:8px 8px 0 #b99db066,0 20px 65px #79627650;overflow:hidden;text-align:center}.randa-encounter:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0px,transparent 14px,#e66fa70c 15px,#e66fa70c 17px);z-index:1}.randa-encounter__eyebrow{font:900 13px monospace;letter-spacing:.16em;color:#ffa7c6;animation:glitch 2s infinite steps(2)}.randa-encounter__stage{position:relative;height:305px;margin:16px 0;background:linear-gradient(180deg,#4d3757 0,#58405e 65%,#392b43 65%,#392b43 100%);border:3px solid #956f9b;border-radius:5px;overflow:hidden}.randa-encounter__stage:after{content:"";position:absolute;left:0;right:0;bottom:3px;height:5px;background:repeating-linear-gradient(90deg,#ac7c9f 0 14px,transparent 14px 28px);opacity:.42}.randa-encounter__sprite{position:absolute;bottom:-48px;width:244px;left:50%;transform:translateX(-50%);filter:drop-shadow(8px 4px #c261a269)}.randa-encounter__unknown{position:absolute;font:900 82px monospace;letter-spacing:.06em;top:21px;right:25px;color:#d58ca499;transform:rotate(-12deg)}.randa-encounter__dialogue{position:relative;z-index:2;padding:14px 13px 20px;background:#44334c;border:2px solid #ae85a6;border-bottom-width:5px;border-radius:5px;margin-bottom:19px}.randa-encounter__dialogue>span{font:900 11px monospace;letter-spacing:.18em;color:#d5a5c4}.randa-encounter__dialogue h1{margin:8px 0 14px;color:#fff0f8;font-size:clamp(29px,6vw,42px);text-shadow:3px 3px #a0568f}.randa-encounter__dialogue p{font-weight:800;line-height:2;color:#fae6ee;font-size:14px}.randa-encounter__dialogue small{display:block;color:#d5bdd3;font-size:12px}.randa-encounter>.button{width:min(430px,100%);margin:auto;background:#9c6f99;border-color:#cf95b7;color:#fff7ec}.randa-encounter>.button:hover{background:#b881a4;border-color:#f0c5df}
+@media(max-width:700px){.randa-encounter{margin-top:15px;padding:13px;border-width:3px;border-bottom-width:8px}.randa-encounter__eyebrow{font-size:11px}.randa-encounter__stage{height:248px;margin:12px 0}.randa-encounter__sprite{width:207px;bottom:-47px}.randa-encounter__unknown{font-size:50px;top:10px;right:10px}.randa-encounter__dialogue{padding:10px}.randa-encounter__dialogue p{font-size:12px}}
+
+
+/* V3: higher-resolution sprites, uneven neighborhood composition and readable retro lettering. */
+:root{--font:'M PLUS Rounded 1c','Hiragino Maru Gothic ProN','Hiragino Sans','Yu Gothic',system-ui,sans-serif;--display-font:'DotGothic16','M PLUS Rounded 1c','Hiragino Maru Gothic ProN',sans-serif}
+body,.button,button,select{font-family:var(--font)}
+.pixel-logo,.rpg-heading h1,.story-page h1,.pixel-shop-scene__sign,.shop-dialogue__name,.enemy-panel__identity h1,.boss-view h1,.clear-view h1,.randa-encounter__dialogue h1{font-family:var(--display-font);font-weight:900;letter-spacing:.035em}
+.micro-label,.brand__word,.pixel-intro__tag,.randa-encounter__eyebrow,.randa-encounter__dialogue>span,.outcome-view__top{font-family:var(--display-font);letter-spacing:.12em}
+.story-page p,.pixel-intro__foot p,.shop-dialogue p,.enemy-panel__line{font-weight:500;line-height:1.94}
+.town-map--lived{aspect-ratio:960/664;max-height:none;background:#a1bf94}
+.town-map__art{position:absolute;inset:0;display:block;width:100%;height:100%}
+.town-map__ground{width:100%;height:100%;display:block;object-fit:fill;image-rendering:pixelated}
+.town-map--lived .town-spot{transform:translate(-50%,-50%);min-width:70px;min-height:40px;padding:4px 9px;gap:1px;border:2px solid #796b58;border-bottom-width:4px;border-radius:4px;background:#fff6dceF;box-shadow:2px 4px 0 #57463740}
+.town-map--lived .town-spot:hover{transform:translate(-50%,-55%)}
+.town-map--lived .town-spot__name{font:900 13px var(--display-font)}
+.town-map--lived .town-spot small{font-size:9px}
+.town-map--lived .town-spot--veg{left:16%;top:29%;border-color:#789568}
+.town-map--lived .town-spot--fish{left:82%;top:29%;border-color:#7199a2}
+.town-map--lived .town-spot--animal{left:85%;top:76%;border-color:#aa9770}
+.town-map--lived .town-spot--goods{left:17%;top:83%;border-color:#b38765}
+.town-map--lived .town-spot--print{left:51%;top:94%;border-color:#7a7f92}
+.town-map--lived .town-spot--lab{left:53%;top:29%;border-color:#938a9c;min-width:60px}
+.town-map--lived .town-spot--boss{left:87%;top:98%;border-color:#a58d98;background:#554858;color:#fff3e0;min-width:109px}
+.town-map--lived .town-map__park{left:50%;top:55%;background:#fff8deeb;font:900 12px var(--display-font)}
+.pixel-shop-scene__keeper{width:clamp(130px,28%,198px);bottom:12%}
+.pixel-battle__portrait{width:clamp(145px,38%,210px);bottom:8%}
+.pixel-character{image-rendering:pixelated;transform-origin:center bottom;animation:pixel-idle 6.4s steps(2,end) infinite}
+.pixel-shop-scene__keeper .pixel-character{animation-duration:7.1s}
+.pixel-battle--randa .pixel-character,.randa-encounter__sprite .pixel-character{animation:unsettling-idle 7.3s steps(3,end) infinite}
+.pixel-boss-portrait{width:210px;margin:0 auto -14px;filter:drop-shadow(0 0 12px #77618a40)}
+.pixel-boss-portrait img{width:210px}
+.pixel-boss-portrait .pixel-character{animation:boss-idle 9s ease-in-out infinite}
+.boss-view{background:radial-gradient(circle at 50% 10%,#e6dae8 0,#f5eddd 46%,#e8d7c8);border-color:#85758c}
+.boss-view__orb{box-shadow:0 0 0 10px #92819e1b,0 0 60px #76538262;background:radial-gradient(#f3e3d6,#cebfcf)}
+.randa-encounter__sprite{width:250px;bottom:-51px}
+@keyframes pixel-idle{0%,27%,64%,100%{transform:translateY(0)}35%,54%{transform:translateY(-2px)}}
+@keyframes unsettling-idle{0%,28%,68%,100%{transform:translateY(0)}38%,54%{transform:translateY(-3px)}}
+@keyframes boss-idle{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+@media(max-width:700px){
+ .town-map--lived{aspect-ratio:480/690;min-height:0;max-height:none}
+ .town-map--lived .town-spot{min-width:59px;max-width:95px;min-height:31px;padding:3px 4px;border-width:1px;border-bottom-width:3px}
+ .town-map--lived .town-spot__name{font-size:11px}
+ .town-map--lived .town-spot small{font-size:8px}
+ .town-map--lived .town-spot--veg{left:20%;top:23%}
+ .town-map--lived .town-spot--fish{left:80%;top:22%}
+ .town-map--lived .town-spot--animal{left:82%;top:66%}
+ .town-map--lived .town-spot--goods{left:22%;top:84%}
+ .town-map--lived .town-spot--print{left:78%;top:96%}
+ .town-map--lived .town-spot--lab{left:55%;top:27%;min-width:50px}
+ .town-map--lived .town-spot--boss{left:51%;top:98%;min-width:95px}
+ .town-map--lived .town-map__park{left:45%;top:48%;font-size:9px}
+ .pixel-shop-scene__keeper{width:clamp(132px,37%,176px)}
+ .pixel-battle__portrait{width:84%;bottom:0}
+ .pixel-boss-portrait,.pixel-boss-portrait img{width:155px}
+ .pixel-logo{font-size:clamp(35px,10vw,61px)}
+}
+@media(prefers-reduced-motion:reduce){.pixel-character,.pixel-boss-portrait .pixel-character{animation:none!important}}
+
+/* v7 character refresh */
+.pixel-shop-scene__keeper{width:clamp(150px,31%,228px);bottom:6%}
+.pixel-battle__portrait{width:clamp(170px,42%,245px);bottom:3%}
+.pixel-lab-scene>.pixel-character{width:148px;bottom:6%;left:calc(50% - 74px)}
+@media(max-width:700px){.pixel-shop-scene__keeper{width:clamp(128px,45%,188px);bottom:2%}.pixel-battle__portrait{width:88%;bottom:-1%}}
+
+/* v8: rougher portrait language + less synchronized AI-like staging */
+.pixel-character{image-rendering:pixelated;filter:none!important}
+.pixel-battle__portrait,.pixel-shop-scene__keeper{filter:drop-shadow(4px 5px #3b302b33)}
+.pixel-shop-scene__keeper .pixel-character,.pixel-battle__portrait .pixel-character{animation-duration:9.5s}
+.pixel-battle__portrait .pixel-character[src*="randa"],.randa-encounter__sprite .pixel-character{animation-duration:8.2s}
+/* asymmetry between residents */
+.pixel-shop-scene--veg .pixel-shop-scene__keeper{transform:translateX(-50%) rotate(-1.2deg)}
+.pixel-shop-scene--fish .pixel-shop-scene__keeper{transform:translateX(-50%) rotate(.8deg)}
+.pixel-shop-scene--animal .pixel-shop-scene__keeper{transform:translateX(-50%) rotate(-.6deg)}
+.pixel-shop-scene--goods .pixel-shop-scene__keeper{transform:translateX(-50%) rotate(.5deg)}
+.pixel-shop-scene--print .pixel-shop-scene__keeper{transform:translateX(-50%) rotate(-.4deg)}
+
+/* v9 true low-resolution pixel art. Source sprites are hand-designed on a 64x96 grid. */
+.pixel-character{image-rendering:pixelated!important;image-rendering:crisp-edges;filter:none!important}
+.pixel-battle__portrait{width:clamp(150px,40%,228px);bottom:2%}
+.pixel-shop-scene__keeper{width:clamp(145px,31%,210px);bottom:3%}
+.pixel-lab-scene>.pixel-character{width:138px;bottom:4%;left:calc(50% - 69px)}
+@media(max-width:700px){.pixel-battle__portrait{width:86%;bottom:-2%}.pixel-shop-scene__keeper{width:clamp(128px,44%,176px);bottom:0}}
+
+
+/* V10: medium-density portrait direction.
+   Character PNGs are rebuilt at a true 216x288 working grid and nearest-neighbor doubled. */
+.pixel-character{
+  image-rendering:pixelated;
+  image-rendering:crisp-edges;
+}
+/* Store: let the silhouette and clothing read as a full person. */
+.pixel-shop-scene__keeper{
+  width:clamp(150px,31%,220px);
+  bottom:-2%;
+}
+/* Battle: deliberately crop the same sprite to roughly knee-up / bust-up.
+   The overflow of .pixel-battle__room creates the portrait crop. */
+.pixel-battle__portrait{
+  width:clamp(285px,78%,410px);
+  bottom:-48%;
+  left:50%;
+  transform:translateX(-50%);
+  filter:drop-shadow(4px 5px #251f2430);
+}
+.pixel-battle__room{
+  min-height:330px;
+  background-position:center;
+}
+.pixel-battle--randa .pixel-battle__portrait{
+  width:clamp(300px,82%,430px);
+  bottom:-47%;
+}
+@media(max-width:700px){
+  .pixel-battle .enemy-panel{
+    grid-template-columns:48% 52%;
+    grid-template-rows:minmax(225px,auto);
+  }
+  .pixel-battle__room{min-height:225px}
+  .pixel-battle__portrait{
+    width:142%;
+    bottom:-55%;
+  }
+  .pixel-battle--randa .pixel-battle__portrait{
+    width:150%;
+    bottom:-54%;
+  }
+  .pixel-shop-scene__keeper{
+    width:clamp(135px,44%,188px);
+    bottom:-2%;
+  }
+}
+
+
+/* v11 tuning: map spacing, battle framing, slower idle, richer rooms */
+.town-map--lived .town-spot--veg{left:14%;top:27%}
+.town-map--lived .town-spot--fish{left:79%;top:24%}
+.town-map--lived .town-spot--animal{left:74%;top:71%}
+.town-map--lived .town-spot--goods{left:21%;top:79%}
+.town-map--lived .town-spot--print{left:58%;top:88%}
+.town-map--lived .town-spot--lab{left:46%;top:33%}
+.town-map--lived .town-spot--boss{left:87%;top:90%}
+.town-map--lived .town-map__park{left:49%;top:58%}
+
+.pixel-shop-scene{background-position:center bottom}
+.pixel-shop-scene__keeper{width:clamp(150px,31%,224px);left:49%;bottom:5%}.pixel-battle__room{min-height:300px;background-position:center bottom}
+.pixel-battle__portrait{width:clamp(158px,33%,214px);bottom:-2%;left:50%}
+.pixel-character{animation:pixel-idle 8.8s steps(2,end) infinite}
+.pixel-shop-scene__keeper .pixel-character{animation-duration:9.4s}
+.pixel-battle--randa .pixel-character,.randa-encounter__sprite .pixel-character{animation:unsettling-idle 10.2s steps(3,end) infinite}
+@keyframes pixel-idle{0%,32%,70%,100%{transform:translateY(0)}42%,56%{transform:translateY(-1px)}}
+@keyframes unsettling-idle{0%,32%,70%,100%{transform:translateY(0)}42%,56%{transform:translateY(-2px)}}
+
+@media(max-width:700px){
+ .town-map--lived .town-spot--veg{left:17%;top:21%}
+ .town-map--lived .town-spot--fish{left:79%;top:18%}
+ .town-map--lived .town-spot--animal{left:80%;top:63%}
+ .town-map--lived .town-spot--goods{left:21%;top:77%}
+ .town-map--lived .town-spot--print{left:71%;top:92%}
+ .town-map--lived .town-spot--lab{left:48%;top:28%;min-width:50px}
+ .town-map--lived .town-spot--boss{left:49%;top:97%;min-width:98px}
+ .town-map--lived .town-map__park{left:42%;top:47%}
+ .pixel-shop-scene__keeper{width:clamp(128px,36%,172px);bottom:4%}
+ .pixel-battle .enemy-panel{grid-template-columns:44% 1fr}
+ .pixel-battle__room{min-height:190px}
+ .pixel-battle__portrait{width:72%;bottom:-1%}
+}
+
+
+/* v12 overrides: less-gridlike town layout */
+.town-map--lived .town-spot--veg{left:17%;top:34%}
+.town-map--lived .town-spot--fish{left:79%;top:31%}
+.town-map--lived .town-spot--animal{left:80%;top:77%}
+.town-map--lived .town-spot--goods{left:16%;top:81%}
+.town-map--lived .town-spot--print{left:51%;top:89%}
+.town-map--lived .town-spot--lab{left:54%;top:26%;min-width:60px}
+.town-map--lived .town-spot--boss{left:87%;top:86%;min-width:109px}
+.town-map--lived .town-map__park{left:51%;top:50%}
+
+@media(max-width:700px){
+ .town-map--lived .town-spot--veg{left:20%;top:19%}
+ .town-map--lived .town-spot--fish{left:80%;top:21%}
+ .town-map--lived .town-spot--animal{left:79%;top:70%}
+ .town-map--lived .town-spot--goods{left:20%;top:74%}
+ .town-map--lived .town-spot--print{left:52%;top:90%}
+ .town-map--lived .town-spot--lab{left:50%;top:30%;min-width:50px}
+ .town-map--lived .town-spot--boss{left:84%;top:94%;min-width:98px}
+ .town-map--lived .town-map__park{left:50%;top:39%}
+}
+
+/* v15 fixes: print shop map icon, and battle portrait top padding */
+.pixel-battle__room{
+  min-height:320px;
+  background-position:center bottom;
+}
+.pixel-battle__portrait{
+  width:clamp(142px,29%,190px);
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+}
+.pixel-battle--randa .pixel-battle__portrait{
+  width:clamp(150px,31%,198px);
+  bottom:0;
+}
+@media(max-width:700px){
+  .pixel-battle .enemy-panel{grid-template-columns:44% 1fr;}
+  .pixel-battle__room{min-height:205px;}
+  .pixel-battle__portrait{
+    width:68%;
+    bottom:1%;
+  }
+  .pixel-battle--randa .pixel-battle__portrait{
+    width:72%;
+    bottom:1%;
+  }
+}
+

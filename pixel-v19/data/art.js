@@ -1,0 +1,27 @@
+/* Original artwork, extracted unchanged from the live V18. */
+window.MS_INLINE_ART={
+  "su": "assets/su.png",
+  "room-lab": "assets/room-lab.png",
+  "scholar": "assets/scholar.png",
+  "print": "assets/print.png",
+  "veg": "assets/veg.png",
+  "goods": "assets/goods.png",
+  "room-print": "assets/room-print.png",
+  "town": "assets/town.png",
+  "ta": "assets/ta.png",
+  "room-goods": "assets/room-goods.png",
+  "shu": "assets/shu.png",
+  "room-veg": "assets/room-veg.png",
+  "animal": "assets/animal.png",
+  "room-fish": "assets/room-fish.png",
+  "boss": "assets/boss.png",
+  "town-mobile": "assets/town-mobile.png",
+  "room-tutorial": "assets/room-tutorial.png",
+  "room-animal": "assets/room-animal.png",
+  "title-town": "assets/title-town.png",
+  "zen": "assets/zen.png",
+  "randa": "assets/randa.png",
+  "room-randa": "assets/room-randa.png",
+  "keta": "assets/keta.png",
+  "fish": "assets/fish.png"
+};

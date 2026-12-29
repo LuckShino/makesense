@@ -1,0 +1,16 @@
+
+.town-map--lived .town-spot--lab{left:59%!important;top:26%!important;}
+.town-map--lived .town-spot--animal{left:81%!important;top:77%!important;}
+@media(max-width:700px){
+ .town-map--lived .town-spot--lab{left:53%!important;top:27%!important;}
+ .town-map--lived .town-spot--animal{left:79%!important;top:65%!important;}
+}
+.pixel-lab-scene>.pixel-character{left:50%;transform:translateX(-50%)!important;animation:none!important;}
+.npc-reaction{width:min(620px,100%);margin:20px auto 26px;text-align:left;}
+.npc-reaction p{overflow-wrap:anywhere;}
+.town-unlock{width:min(660px,100%);text-align:left;}
+.town-unlock h2{font-size:clamp(20px,4vw,27px);line-height:1.6;}
+.town-unlock .npc-reaction{margin-top:26px;}
+.town-new{color:#fff8e8!important;background:#678355!important;padding:3px 7px;border-radius:4px;}
+.town-milestone{padding:12px 15px;background:#e2efd9;border:2px solid #93a780;border-radius:7px;color:#44673e!important;font-weight:800;line-height:1.8;}
+.outcome-view .npc-reaction p{color:#625346;}

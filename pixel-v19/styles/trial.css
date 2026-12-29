@@ -1,0 +1,10 @@
+
+.trial-note{font-weight:800;color:#5d754b!important;line-height:1.9;}
+.research-quests{margin:22px 0;border:3px solid #79925a;background:#f0f5e4;box-shadow:0 5px 0 #c9d3b5;text-align:left;}
+.research-quests h2,.post-clear-discovery h2{font-size:clamp(20px,4vw,27px);line-height:1.6;}
+.research-quests--new{animation:research-arrival .55s ease-out;}
+.research-quest-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;}
+.research-quest-links .button{white-space:normal;}
+.post-clear-discovery{margin:28px 0;text-align:left;}
+@keyframes research-arrival{from{transform:translateY(12px);opacity:.3}to{transform:translateY(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.research-quests--new{animation:none;}}
